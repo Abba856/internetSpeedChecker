@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet Speed Checker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-bolt"></i>
+                    <h1>SpeedCheck</h1>
+                </div>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <div class="main-layout">
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li><a href="#" class="active"><i class="fas fa-dashboard"></i> Dashboard</a></li>
+                        <li><a href="#"><i class="fas fa-chart-line"></i> History</a></li>
+                        <li><a href="#"><i class="fas fa-info-circle"></i> Connection Info</a></li>
+                        <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> Help</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main class="dash-content">
+                <div class="dash-card speed-test-card">
+                    <div class="section-header">
+                        <h2><i class="fas fa-tachometer-alt"></i> Speed Test</h2>
+                    </div>
+                    
+                    <div class="test-section">
+                        <div class="progress-container">
+                            <div class="progress-track">
+                                <div class="progress-fill" id="progressBar"></div>
+                            </div>
+                            <div class="progress-labels">
+                                <span>0 Mbps</span>
+                                <span id="maxSpeedLabel">100 Mbps</span>
+                            </div>
+                        </div>
+                        
+                        <div class="test-results">
+                            <div class="metric-card">
+                                <div class="metric-header">Download Speed</div>
+                                <div class="metric-value" id="downloadSpeed">--</div>
+                                <div class="metric-unit">Mbps</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-header">Upload Speed</div>
+                                <div class="metric-value" id="uploadSpeed">--</div>
+                                <div class="metric-unit">Mbps</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-header">Ping</div>
+                                <div class="metric-value" id="pingValue">--</div>
+                                <div class="metric-unit">ms</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-header">Jitter</div>
+                                <div class="metric-value" id="jitterValue">--</div>
+                                <div class="metric-unit">ms</div>
+                            </div>
+                        </div>
+
+                        <div class="connection-status">
+                            <div class="status-indicator" id="statusIndicator"></div>
+                            <span id="connectionStatus">Checking connection...</span>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn" id="startTestBtn">
+                                <i class="fas fa-play"></i> Start Test
+                            </button>
+                            <button class="btn btn-secondary" id="shareResultsBtn" disabled>
+                                <i class="fas fa-share-alt"></i> Share Results
+                            </button>
+                            <button class="btn btn-secondary" id="saveResultsBtn" disabled>
+                                <i class="fas fa-save"></i> Save Results
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <div class="section-header">
+                        <h2><i class="fas fa-chart-line"></i> Test History</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="speedChart"></canvas>
+                    </div>
+                    <div class="history-list" id="historyList">
+                        <!-- History items will be added here dynamically -->
+                        <p style="text-align: center; padding: 20px; opacity: 0.7;">No test history yet. Run a test to see results here.</p>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <div class="section-header">
+                        <h2><i class="fas fa-network-wired"></i> Connection Information</h2>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <h3>IP Address</h3>
+                            <p id="ipAddress">--</p>
+                        </div>
+                        <div class="info-item">
+                            <h3>ISP</h3>
+                            <p id="ispInfo">--</p>
+                        </div>
+                        <div class="info-item">
+                            <h3>Location</h3>
+                            <p id="locationInfo">--</p>
+                        </div>
+                        <div class="info-item">
+                            <h3>Server</h3>
+                            <p id="serverInfo">--</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./script.js"></script>
+</body>
+</html>
